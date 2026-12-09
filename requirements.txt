@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+SQLAlchemy
+PyMySQL
+python-dotenv
+email-validator
+python-multipart
+python-jose[cryptography]
+passlib[argon2]
