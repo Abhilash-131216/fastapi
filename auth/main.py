@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
-from . import model, schemas, utils
-from .auth_database import get_db
+from auth import model, schemas, utils
+from auth. auth_database import get_db
 from jose import jwt
 from datetime import datetime, timedelta
 from jose import JWTError
@@ -123,3 +123,9 @@ def admin_route(current_user: dict = Depends(require_role(["admin"]))):
 @app.get("/user")
 def user_route(current_user: dict = Depends(require_role(["user", "admin"]))):
     return {"message": f"Hello, {current_user['username']}! You have access to this user route."}
+
+
+@app.get("/open")
+def open_route():
+    return {"message": "This route is open to everyone."}
+

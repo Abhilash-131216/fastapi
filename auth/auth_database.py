@@ -12,11 +12,11 @@ if not MYSQL_PASSWORD:
 
 connection_url = URL.create(
     drivername="mysql+pymysql",
-    username="root",
+    username=os.getenv("MYSQL_USER", "root"),
     password=MYSQL_PASSWORD,
-    host="localhost",
-    port=3306,
-    database="fastapi_db",
+    host=os.getenv("MYSQL_HOST", "localhost"),
+    port=int(os.getenv("MYSQL_PORT", "3306")),
+    database=os.getenv("MYSQL_DATABASE", "fastapi_db"),
 )
 
 engine = create_engine(connection_url)
